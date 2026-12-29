@@ -13,13 +13,13 @@
 
 <style>
 :root {
-  --bg:#0b0d0c;
-  --surface:#131715;
-  --accent:#d4a373;
-  --sage:#84a98c;
-  --white:#f7f4ef;
-  --muted:#9aa39e;
-  --line:#242a27;
+  --bg:#fffaf3;
+  --surface:#fff1e0;
+  --accent:#ff6b35;
+  --sage:#2ec4b6;
+  --white:#1e242b;
+  --muted:#5c6670;
+  --line:#f0dfd0;
 }
 
 * {box-sizing:border-box;margin:0;padding:0}
@@ -68,9 +68,9 @@ h2 {font-size:clamp(44px,6.5vw,82px);font-weight:700}
 /* HEADER */
 header {
   height:80px;position:fixed;inset:0 0 auto;
-  z-index:100;background:rgba(11,13,12,.85);
+  z-index:100;background:rgba(255,250,243,.92);
   backdrop-filter:blur(14px);
-  border-bottom:1px solid rgba(255,255,255,.06);
+  border-bottom:1px solid var(--line);
 }
 .nav {
   height:100%;display:flex;align-items:center;
@@ -84,11 +84,11 @@ header {
 .nav-links {display:flex;gap:30px;align-items:center}
 .nav-links a {
   font-size:11px;text-transform:uppercase;
-  letter-spacing:1.4px;color:#c5cbc7;transition:.3s;
+  letter-spacing:1.4px;color:var(--white);font-weight:600;transition:.3s;
 }
 .nav-links a:hover {color:var(--accent)}
 .menu-toggle {
-  display:none;background:none;color:white;
+  display:none;background:none;color:var(--white);
   border:0;font-size:26px;cursor:pointer;
 }
 
@@ -97,9 +97,10 @@ header {
   min-height:100svh;position:relative;
   display:flex;align-items:center;
   overflow:hidden;
+  color:#ffffff;
   background:
-  linear-gradient(90deg,rgba(11,13,12,.92) 0%,rgba(11,13,12,.55) 55%,rgba(11,13,12,.35) 100%),
-  linear-gradient(0deg,#0b0d0c 0%,transparent 35%),
+  linear-gradient(90deg,rgba(30,36,43,.78) 0%,rgba(30,36,43,.45) 55%,rgba(30,36,43,.25) 100%),
+  linear-gradient(0deg,rgba(255,107,53,.35) 0%,transparent 40%),
   url('https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&w=2000&q=85') center/cover;
 }
 #petParticles {
@@ -112,7 +113,8 @@ header {
   font-weight:700;margin:20px 0;
 }
 .hero h1 span {display:block;color:var(--accent);font-style:italic}
-.hero p {color:#cfd6d2;max-width:460px;line-height:1.8;margin-bottom:32px;font-size:15px}
+.hero p {color:#f7f4ef;max-width:460px;line-height:1.8;margin-bottom:32px;font-size:15px}
+.hero .btn-outline {color:#ffffff;border-color:rgba(255,255,255,.7)}
 .hero-actions {display:flex;gap:14px;flex-wrap:wrap}
 
 /* KINETIC MARQUEE */
@@ -192,7 +194,7 @@ header {
 .faq-wrap {max-width:850px;margin:50px auto 0}
 .faq-item {border-bottom:1px solid var(--line)}
 .faq-question {
-  width:100%;background:none;border:0;color:white;
+  width:100%;background:none;border:0;color:var(--white);
   text-align:left;padding:24px 0;cursor:pointer;
   display:flex;justify-content:space-between;
   font-size:15px;font-weight:600;
@@ -208,16 +210,16 @@ header {
 
 /* FINAL */
 .final {
-  text-align:center;padding:140px 20px;
+  text-align:center;padding:140px 20px;color:#ffffff;
   background:
-  linear-gradient(rgba(11,13,12,.78),rgba(11,13,12,.92)),
+  linear-gradient(rgba(30,36,43,.65),rgba(255,107,53,.65)),
   url('https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=1800&q=85') center/cover;
 }
 .final h2 {font-size:clamp(54px,9vw,106px);margin:20px 0}
-.final p {color:#cfd6d2;margin-bottom:32px}
+.final p {color:#fffaf3;margin-bottom:32px}
 
 /* FOOTER */
-footer {padding:55px 0 25px;background:#070807}
+footer {padding:55px 0 25px;background:#1e242b;color:#f7f4ef}
 .footer-grid {
   display:grid;grid-template-columns:2fr 1fr 1fr;
   gap:45px;padding-bottom:45px;
@@ -304,7 +306,8 @@ footer h4 {font-size:11px;color:var(--accent);letter-spacing:2px;margin-bottom:1
 </header>
 
 <main>
-<section class="hero">
+<section class="hero" id="heroPet" style="cursor:grab;touch-action:pan-y;">
+  <video id="dogVideo" src="dog360.mp4" muted playsinline preload="metadata" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none;opacity:0;transition:opacity .4s;"></video>
   <canvas id="petParticles"></canvas>
   <div class="container hero-content">
     <span class="eyebrow">PET SPA &amp; BOUTIQUE • [CIDADE]</span>
@@ -317,11 +320,6 @@ footer h4 {font-size:11px;color:var(--accent);letter-spacing:2px;margin-bottom:1
       <a href="#contato" class="btn">AGENDAR PELO WHATSAPP ↗</a>
       <button type="button" class="btn btn-outline" id="barkBtn">FAZER AU-AU! 🐾</button>
     </div>
-  </div>
-  <div id="dogStage" style="position:relative;z-index:2;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:360px;cursor:grab;user-select:none;touch-action:pan-y;">
-    <video id="dogVideo" src="dog360.mp4" muted playsinline preload="metadata" style="width:min(480px,90vw);aspect-ratio:16/9;object-fit:cover;border-radius:18px;box-shadow:0 25px 60px rgba(0,0,0,.7);display:none"></video>
-    <canvas id="petDogCanvas" style="width:min(420px,88vw);height:min(420px,88vw);max-width:420px;max-height:420px;"></canvas>
-    <div style="font-size:11px;letter-spacing:2px;color:var(--accent);margin-top:6px;text-transform:uppercase;font-weight:700;">Arraste para girar • Toque para latir</div>
   </div>
 </section>
 
@@ -550,22 +548,20 @@ if (range && afterImage) {
   range.addEventListener("input", () => { afterImage.style.width = range.value + "%"; });
 }
 
-// Vídeo 360° real do cachorro (ativa automaticamente quando dog360.mp4 existir na pasta)
+// Vídeo 360° real do cachorro no fundo da abertura (atrás das letras)
 (function initDogVideo360() {
   const v = document.getElementById("dogVideo");
-  const c = document.getElementById("petDogCanvas");
-  const stage = document.getElementById("dogStage");
-  if (!v || !stage) return;
+  const hero = document.getElementById("heroPet");
+  if (!v || !hero) return;
   v.addEventListener("loadedmetadata", () => {
-    v.style.display = "block";
-    if (c) c.style.display = "none";
+    v.style.opacity = "1";
     v.pause();
     let prog = 0, manual = 0, dragging = false, lx = 0;
     const update = () => {
       if (v.duration > 0) v.currentTime = ((((prog + manual) % 1) + 1) % 1) * v.duration;
     };
-    window.addEventListener("scroll", () => { prog = (window.scrollY / 500) % 1; update(); }, { passive: true });
-    stage.addEventListener("pointerdown", e => { dragging = true; lx = e.clientX; });
+    window.addEventListener("scroll", () => { prog = (window.scrollY / 600) % 1; update(); }, { passive: true });
+    hero.addEventListener("pointerdown", e => { if (e.target.closest("a, button")) return; dragging = true; lx = e.clientX; });
     window.addEventListener("pointermove", e => { if (!dragging) return; manual += (e.clientX - lx) / 220; lx = e.clientX; update(); });
     window.addEventListener("pointerup", () => { dragging = false; });
   });
